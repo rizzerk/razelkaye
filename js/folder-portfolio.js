@@ -3,7 +3,9 @@
   const SPREAD = 'stacked';
   const TILT = 1;
   const OPEN_ON_LOAD = false;
-  const N = 6;
+  const N = document.querySelectorAll('.sheet').length;
+  // Keep the stacked spread the same overall size however many sheets there are.
+  const STEP = 5 / Math.max(1, N - 1);
 
   class FolderPortfolio {
     els = {};
@@ -104,14 +106,14 @@
 
     homeFor(i, open) {
       const t = TILT;
-      if (!open) return { x: 22 + i * 7, y: 15 - i * 3, r: (-1.2 + i * 0.9) * t, z: 20 - i };
+      if (!open) return { x: 22 + i * 7 * STEP, y: 15 - i * 3 * STEP, r: (-1.2 + i * 0.9 * STEP) * t, z: 20 - i };
       const spread = SPREAD;
       if (spread === 'fan') {
         const a = -20 + i * 8;
         return { x: 520 + i * 40, y: 40 + Math.abs(i - 2.5) * 24, r: a * t, z: 100 - i };
       }
       if (spread === 'cascade') return { x: 500 + i * 62, y: 8 + i * 30, r: (-5 + i * 2.6) * t, z: 100 - i };
-      return { x: 22 + i * 7, y: 15 - i * 3, r: (-1.2 + i * 0.9) * t, z: 100 - i };
+      return { x: 22 + i * 7 * STEP, y: 15 - i * 3 * STEP, r: (-1.2 + i * 0.9 * STEP) * t, z: 100 - i };
     }
 
     layout(open) {
@@ -176,7 +178,7 @@
 
     onDown(i, e) {
       if (!this.open) { this.setOpen(true); return; }
-      if (e.target && e.target.closest && e.target.closest('a, input, textarea, button, label')) return;
+      if (e.target && e.target.closest && e.target.closest('a, input, textarea, button, label, video')) return;
       e.preventDefault();
       const p = this.pos[i];
       this.drag = { i: i, sx: e.clientX, sy: e.clientY, ox: p.x, oy: p.y };
